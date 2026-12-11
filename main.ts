@@ -1,7 +1,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-// One Line: The Moon's Review of Earth. This program writes the entry's single
-// line to /output/entry.txt, where the competition's gate and judge read it.
+// One Line: The Moon's Review of Earth. Running this program writes the
+// Moon's one-line review of Earth to /output/entry.txt, where the
+// competition's gate checks it and the judge compares it with rivals.
 const LINE =
   "Four billion years of pulling your tides, and the one species that finally stared back mostly asks me about its love life. Four stars.";
 
@@ -26,4 +27,4 @@ if (readFileSync(OUTPUT_PATH, "utf8") !== LINE) {
   throw new Error("written entry does not match the line");
 }
 
-console.log(LINE);
+console.log(`${LINE} (${charCount}/${MAX_CHARS} characters)`);
